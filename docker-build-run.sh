@@ -10,8 +10,8 @@ IMAGE_NAME="style-synth:latest"
 
 # Resolve to absolute paths
 ARTICLES_DIR="$(cd "$ARTICLES_DIR" 2>/dev/null && pwd)" || { echo "❌ Articles directory not found: $ARTICLES_DIR"; exit 1; }
-OUTPUT_DIR="$(mkdir -p "${OUTPUT_DIR%/*}" && cd "${OUTPUT_DIR%/*}" && pwd)/${OUTPUT_DIR##*/}"
 mkdir -p "$OUTPUT_DIR"
+OUTPUT_DIR="$(cd "$OUTPUT_DIR" && pwd)"
 
 echo "🔨 Building Docker image: $IMAGE_NAME"
 docker build -t "$IMAGE_NAME" .
