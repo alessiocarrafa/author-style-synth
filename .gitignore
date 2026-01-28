@@ -1,0 +1,14 @@
+# Python virtual environments
+venv/
+env/
+.venv
+ENV/
+
+# Temporary files
+*.tmp
+.temp/
+tmp/
+
+# Logs
+*.log
+logs/
